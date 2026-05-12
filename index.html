@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI改善レポート β版 | 税理士事務所向け業務改善デモ</title>
+  <meta name="description" content="AIが、貴所の業務を見直します。税理士事務所向け業務改善レポートのβ版デモ。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- エラーバナー -->
+  <div id="error-banner" class="error-banner" role="alert" aria-live="assertive" hidden>
+    <span class="error-banner__icon" aria-hidden="true">⚠</span>
+    <span id="error-banner-message" class="error-banner__message"></span>
+    <button type="button" class="error-banner__close" aria-label="閉じる" id="error-banner-close">×</button>
+  </div>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#" class="logo" aria-label="AI改善レポート">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+            <path d="M12 2L14.5 8.5L21 11L14.5 13.5L12 20L9.5 13.5L3 11L9.5 8.5L12 2Z" fill="url(#logoGrad)"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="3" y1="2" x2="21" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366F1"/>
+                <stop offset="1" stop-color="#3B82F6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo__text">AI改善レポート</span>
+        <span class="badge badge--beta">β</span>
+      </a>
+      <nav class="site-header__nav" aria-label="主要ナビゲーション">
+        <a href="#features" class="site-header__link">特徴</a>
+        <a href="#form" class="site-header__link site-header__link--primary">分析を開始</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ヒーロー -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <span class="hero__eyebrow">税理士事務所・中小企業向け</span>
+        <h1 class="hero__title">
+          AIが、<span class="grad-text">貴所の業務を見直します。</span>
+        </h1>
+        <p class="hero__lead">
+          現状の業務・お困りごと・工数を入力するだけで、Claude AI が課題を整理し、<br />
+          具体的な改善提案と削減見込みの工数をその場でご提示します。
+        </p>
+        <div class="hero__meta">
+          <span class="hero__meta-item"><span class="dot dot--ok" aria-hidden="true"></span>所要時間 約30秒</span>
+          <span class="hero__meta-item"><span class="dot dot--ok" aria-hidden="true"></span>ログイン不要</span>
+          <span class="hero__meta-item"><span class="dot dot--ok" aria-hidden="true"></span>その場でレポート生成</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 特徴 -->
+    <section class="features" id="features" aria-label="特徴">
+      <div class="container features__inner">
+        <div class="feature-pill">
+          <span class="feature-pill__icon" aria-hidden="true">⚡</span>
+          <span class="feature-pill__text">リアルタイム解析</span>
+        </div>
+        <div class="feature-pill">
+          <span class="feature-pill__icon" aria-hidden="true">🔒</span>
+          <span class="feature-pill__text">入力データは送信のみ・保存なし</span>
+        </div>
+        <div class="feature-pill">
+          <span class="feature-pill__icon" aria-hidden="true">📊</span>
+          <span class="feature-pill__text">5観点で多角的に提案</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 入力フォーム -->
+    <section class="form-section" id="form" aria-label="入力フォーム">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-head__title">業務についてお聞かせください</h2>
+          <p class="section-head__desc">3つの観点でご記入ください。所要時間およそ2〜3分。</p>
+          <div class="section-head__actions">
+            <button type="button" class="btn-ghost" id="sample-btn">サンプル入力を読み込む</button>
+            <button type="button" class="btn-ghost" id="clear-btn">クリア</button>
+          </div>
+        </div>
+
+        <form id="analysis-form" class="form-card" novalidate>
+          <div class="field" data-field="work">
+            <label class="field__label" for="input-work">
+              <span class="field__label-text">現在の業務内容</span>
+              <span class="field__required">必須</span>
+            </label>
+            <textarea
+              id="input-work"
+              name="work"
+              class="field__input"
+              maxlength="1000"
+              rows="5"
+              placeholder="例:月次決算、年末調整、顧問先への報告書作成…"
+              aria-describedby="counter-work error-work"
+            ></textarea>
+            <div class="field__footer">
+              <span class="field__error" id="error-work" aria-live="polite"></span>
+              <span class="field__counter" id="counter-work"><span class="counter-num">0</span> / 1000</span>
+            </div>
+          </div>
+
+          <div class="field" data-field="trouble">
+            <label class="field__label" for="input-trouble">
+              <span class="field__label-text">困っていること</span>
+              <span class="field__required">必須</span>
+            </label>
+            <textarea
+              id="input-trouble"
+              name="trouble"
+              class="field__input"
+              maxlength="1000"
+              rows="5"
+              placeholder="例:同じデータを複数システムに転記している…"
+              aria-describedby="counter-trouble error-trouble"
+            ></textarea>
+            <div class="field__footer">
+              <span class="field__error" id="error-trouble" aria-live="polite"></span>
+              <span class="field__counter" id="counter-trouble"><span class="counter-num">0</span> / 1000</span>
+            </div>
+          </div>
+
+          <div class="field" data-field="time">
+            <label class="field__label" for="input-time">
+              <span class="field__label-text">作業時間が多い業務</span>
+              <span class="field__required">必須</span>
+            </label>
+            <textarea
+              id="input-time"
+              name="time"
+              class="field__input"
+              maxlength="1000"
+              rows="5"
+              placeholder="例:領収書の仕訳入力に月40時間…"
+              aria-describedby="counter-time error-time"
+            ></textarea>
+            <div class="field__footer">
+              <span class="field__error" id="error-time" aria-live="polite"></span>
+              <span class="field__counter" id="counter-time"><span class="counter-num">0</span> / 1000</span>
+            </div>
+          </div>
+
+          <div class="form-card__actions">
+            <button type="submit" class="btn-primary" id="submit-btn">
+              <span class="btn-primary__text">AI分析開始</span>
+              <span class="btn-primary__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18">
+                  <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+            <p class="form-card__note">送信ボタンを押すと Claude API に内容が送信されます。</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 結果セクション -->
+    <section class="results" id="results" aria-label="分析結果" hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-head__title" id="results-title">AI分析レポート</h2>
+          <p class="section-head__desc" id="results-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="results-status-text">分析中…</span>
+          </p>
+        </div>
+
+        <!-- スケルトン -->
+        <div class="skeleton-grid" id="skeleton-grid">
+          <div class="skeleton-card"><div class="shimmer"></div></div>
+          <div class="skeleton-card"><div class="shimmer"></div></div>
+          <div class="skeleton-card"><div class="shimmer"></div></div>
+          <div class="skeleton-card"><div class="shimmer"></div></div>
+          <div class="skeleton-card"><div class="shimmer"></div></div>
+        </div>
+
+        <!-- 結果カード群 -->
+        <div class="result-grid" id="result-grid" hidden>
+
+          <article class="card card--issues" data-card="issues" hidden>
+            <header class="card__head">
+              <span class="card__icon" aria-hidden="true">⚠️</span>
+              <h3 class="card__title">現在の課題</h3>
+              <button type="button" class="card__copy" data-copy="issues" aria-label="現在の課題をコピー">コピー</button>
+            </header>
+            <ul class="card__list" id="card-issues-body"></ul>
+          </article>
+
+          <article class="card card--suggestions" data-card="suggestions" hidden>
+            <header class="card__head">
+              <span class="card__icon" aria-hidden="true">💡</span>
+              <h3 class="card__title">AIによる改善提案</h3>
+              <button type="button" class="card__copy" data-copy="suggestions" aria-label="改善提案をコピー">コピー</button>
+            </header>
+            <div class="card__body suggestions" id="card-suggestions-body"></div>
+          </article>
+
+          <article class="card card--savings" data-card="savings" hidden>
+            <header class="card__head">
+              <span class="card__icon" aria-hidden="true">⏱</span>
+              <h3 class="card__title">削減できそうな工数</h3>
+              <button type="button" class="card__copy" data-copy="savings" aria-label="削減工数をコピー">コピー</button>
+            </header>
+            <div class="card__body savings" id="card-savings-body">
+              <p class="savings__main grad-text" id="savings-main">—</p>
+              <p class="savings__sub" id="savings-sub"></p>
+            </div>
+          </article>
+
+          <article class="card card--priority" data-card="priority" hidden>
+            <header class="card__head">
+              <span class="card__icon" aria-hidden="true">🎯</span>
+              <h3 class="card__title">導入優先順位</h3>
+              <button type="button" class="card__copy" data-copy="priority" aria-label="優先順位をコピー">コピー</button>
+            </header>
+            <ol class="card__body priority" id="card-priority-body"></ol>
+          </article>
+
+          <article class="card card--methods" data-card="methods" hidden>
+            <header class="card__head">
+              <span class="card__icon" aria-hidden="true">🤖</span>
+              <h3 class="card__title">推奨AI活用方法</h3>
+              <button type="button" class="card__copy" data-copy="methods" aria-label="推奨AI活用方法をコピー">コピー</button>
+            </header>
+            <div class="card__body methods" id="card-methods-body"></div>
+          </article>
+
+        </div>
+
+        <!-- 生ストリーミング表示エリア(タイピングアニメーション用、JSON組み立て中の演出) -->
+        <div class="stream-preview" id="stream-preview" hidden>
+          <div class="stream-preview__head">
+            <span class="stream-preview__label">AIが応答中</span>
+            <span class="stream-preview__cursor" aria-hidden="true"></span>
+          </div>
+          <pre class="stream-preview__body" id="stream-preview-body" aria-live="polite"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">© 2026 AI改善レポート β版 — Demo build</p>
+      <p class="site-footer__note">本ツールはデモ用です。実運用時は API キーをバックエンドに移してください。</p>
+    </div>
+  </footer>
+
+  <!-- トースト -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
